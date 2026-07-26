@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoboMaster Exam Guide — สรุปสอบฉบับขยายละเอียด</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<style>
+  :root{
+    --bg:#0a0e14;
+    --bg-grid:#0d1219;
+    --panel:#111823;
+    --panel2:#161f2c;
+    --border:#233042;
+    --border-soft:#1a2330;
+    --text:#e7edf3;
+    --muted:#8296ab;
+    --cyan:#4fd8c4;
+    --cyan-dim:#4fd8c422;
+    --orange:#ff9a4d;
+    --orange-dim:#ff9a4d1f;
+    --red:#ff5d78;
+    --red-dim:#ff5d781f;
+    --purple:#9d8cff;
+    --purple-dim:#9d8cff1f;
+    --yellow:#ffd166;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% 0%, #10202033 0%, transparent 40%),
+      radial-gradient(circle at 85% 10%, #2a153322 0%, transparent 45%),
+      var(--bg);
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:'IBM Plex Sans Thai','Chakra Petch',sans-serif;
+    line-height:1.75;
+    font-size:16px;
+  }
+  /* circuit grid texture */
+  .grid-overlay{
+    position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.35;
+    background-image:
+      linear-gradient(var(--border-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+    background-size:42px 42px;
+    mask-image:radial-gradient(ellipse at top, black 0%, transparent 70%);
+  }
+  h1,h2,h3,h4{font-family:'Chakra Petch',sans-serif; letter-spacing:.2px; margin:0 0 .4em;}
+  a{color:var(--cyan);}
+  .wrap{max-width:960px; margin:0 auto; padding:0 22px 100px; position:relative; z-index:1;}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:70px 0 40px; text-align:left; position:relative;
+  }
+  .kicker{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:2px;
+    color:var(--cyan); background:var(--cyan-dim); border:1px solid #4fd8c455;
+    padding:6px 14px; border-radius:100px; text-transform:uppercase;
+  }
+  .kicker::before{content:"●"; color:var(--cyan); animation:blink 1.6s infinite;}
+  @keyframes blink{50%{opacity:.2;}}
+  .hero h1{
+    font-size:clamp(2rem, 5vw, 3rem); font-weight:700; margin-top:18px;
+    background:linear-gradient(100deg,#fff 20%, var(--cyan) 60%, var(--purple) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    line-height:1.15;
+  }
+  .hero p.sub{color:var(--muted); font-size:1.05rem; max-width:640px;}
+  .status-banner{
+    margin-top:26px; background:var(--panel); border:1px solid var(--border);
+    border-left:4px solid var(--orange); border-radius:10px; padding:18px 20px;
+    font-size:.93rem; color:#cfd8e2;
+  }
+  .status-banner b{color:var(--orange);}
+
+  /* ===== NAV ===== */
+  nav.toc{
+    position:sticky; top:0; z-index:20; backdrop-filter:blur(10px);
+    background:#0a0e14dd; border-bottom:1px solid var(--border);
+    padding:12px 0; margin-bottom:10px;
+  }
+  nav.toc .wrap{padding:0 22px; display:flex; gap:8px; overflow-x:auto; scrollbar-width:thin;}
+  nav.toc a{
+    flex:none; font-family:'JetBrains Mono',monospace; font-size:12px;
+    color:var(--muted); text-decoration:none; padding:7px 13px;
+    border:1px solid var(--border); border-radius:100px; white-space:nowrap;
+    transition:.15s;
+  }
+  nav.toc a:hover{color:var(--bg); background:var(--cyan); border-color:var(--cyan);}
+
+  /* ===== SECTION HEADERS ===== */
+  section{padding:56px 0; border-bottom:1px solid var(--border-soft);}
+  .sec-eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted);
+    text-transform:uppercase; letter-spacing:3px; margin-bottom:6px;
+  }
+  section h2{
+    font-size:1.8rem; display:flex; align-items:center; gap:12px;
+  }
+  section h2 .num{
+    font-family:'JetBrains Mono',monospace; color:var(--cyan); font-size:1rem;
+    border:1px solid var(--cyan); border-radius:8px; padding:4px 10px;
+  }
+  section > p.lead{color:var(--muted); max-width:680px; margin-top:8px;}
+
+  /* ===== GLOSSARY CARDS ===== */
+  .term-grid{display:grid; grid-template-columns:1fr; gap:14px; margin-top:26px;}
+  .term-card{
+    background:var(--panel); border:1px solid var(--border); border-radius:12px;
+    padding:18px 20px; border-left:3px solid var(--cyan);
+  }
+  .term-card b.term{
+    font-family:'Chakra Petch',sans-serif; color:var(--cyan); font-size:1.05rem;
+  }
+  .term-card p{margin:.4em 0 0; color:#d3dbe4; font-size:.95rem;}
+  code, .inline-code{
+    font-family:'JetBrains Mono',monospace; background:#1e2836; color:var(--yellow);
+    padding:2px 7px; border-radius:5px; font-size:.85em; border:1px solid #2c3a4d;
+  }
+
+  /* ===== CODE BLOCKS ===== */
+  .code-block{
+    margin:18px 0; border-radius:12px; overflow:hidden;
+    border:1px solid var(--border); background:#0d131b;
+  }
+  .code-block .cb-head{
+    display:flex; align-items:center; gap:8px; padding:9px 16px;
+    background:#141c27; border-bottom:1px solid var(--border);
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted);
+  }
+  .code-block .dot{width:9px; height:9px; border-radius:50%;}
+  .dot.r{background:#ff5f56;} .dot.y{background:#ffbd2e;} .dot.g{background:#27c93f;}
+  .code-block pre{margin:0; padding:16px 18px; overflow-x:auto; font-size:.87rem;}
+  .code-block code.hljs{background:transparent; padding:0; border:none;}
+
+  /* ===== MNEMONIC / EXAM FLAG BOXES ===== */
+  .mnemonic, .examflag, .warn{
+    margin:16px 0; border-radius:12px; padding:16px 18px; font-size:.93rem;
+  }
+  .mnemonic{
+    background:var(--orange-dim); border:1px dashed #ff9a4d88; color:#ffe0c2;
+  }
+  .mnemonic .tag{font-family:'Chakra Petch',sans-serif; font-weight:700; color:var(--orange); display:block; margin-bottom:4px;}
+  .examflag{
+    background:var(--red-dim); border:1px solid #ff5d7855; color:#ffd6dd;
+  }
+  .examflag .tag{font-family:'Chakra Petch',sans-serif; font-weight:700; color:var(--red); display:block; margin-bottom:4px;}
+  .warn{
+    background:var(--purple-dim); border:1px solid #9d8cff55; color:#e3dcff;
+  }
+  .warn .tag{font-family:'Chakra Petch',sans-serif; font-weight:700; color:var(--purple); display:block; margin-bottom:4px;}
+
+  /* ===== TABLES ===== */
+  table{width:100%; border-collapse:collapse; margin:18px 0; font-size:.92rem;}
+  th, td{padding:11px 14px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top;}
+  th{color:var(--cyan); font-family:'Chakra Petch',sans-serif; font-weight:600; background:#101823;}
+  tr:hover td{background:#111a26;}
+
+  /* ===== CONNECTION MODE CARDS ===== */
+  .mode-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:20px;}
+  .mode-card{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:20px;
+    position:relative; overflow:hidden;
+  }
+  .mode-card::after{
+    content:""; position:absolute; top:-30px; right:-30px; width:100px; height:100px;
+    border-radius:50%; background:radial-gradient(circle, var(--accent,#4fd8c4) 0%, transparent 70%);
+    opacity:.15;
+  }
+  .mode-card h4{display:flex; align-items:center; gap:8px; font-size:1.05rem;}
+  .mode-card .icon{font-size:1.4rem;}
+  .mode-card .pill{
+    display:inline-block; font-family:'JetBrains Mono',monospace; font-size:11px;
+    padding:3px 9px; border-radius:6px; margin-bottom:10px;
+  }
+  .mode-card ul{margin:10px 0 0; padding-left:18px; font-size:.9rem; color:#cfd8e2;}
+  .mode-card ul li{margin-bottom:5px;}
+
+  /* ===== ROBOT MODE DIAGRAM CARDS ===== */
+  .rmode-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-top:20px;}
+  .rmode-card{background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px;}
+  .rmode-card svg{width:100%; height:70px; display:block; margin-bottom:10px;}
+  .rmode-card h4{color:var(--cyan); font-size:1rem;}
+  .rmode-card p{font-size:.88rem; color:#cfd8e2; margin:6px 0 0;}
+
+  /* ===== SENSOR CARDS ===== */
+  .sensor-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-top:22px;}
+  .sensor-card{
+    background:linear-gradient(160deg, var(--panel) 0%, var(--panel2) 100%);
+    border:1px solid var(--border); border-radius:14px; padding:20px;
+  }
+  .sensor-card .s-head{display:flex; align-items:center; gap:10px; margin-bottom:8px;}
+  .sensor-card .s-icon{
+    width:36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center;
+    font-size:1.15rem; background:var(--cyan-dim); border:1px solid #4fd8c455;
+  }
+  .sensor-card h4{margin:0; font-size:1rem;}
+  .sensor-card .s-api{font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--muted); margin-bottom:8px;}
+  .sensor-card p{margin:6px 0; font-size:.88rem; color:#cfd8e2;}
+  .sensor-card p b{color:var(--yellow); font-weight:600;}
+
+  /* ===== TIMELINE for lifecycle ===== */
+  .timeline{position:relative; margin-top:30px; padding-left:32px;}
+  .timeline::before{content:""; position:absolute; left:9px; top:6px; bottom:6px; width:2px; background:linear-gradient(var(--cyan), var(--purple));}
+  .t-step{position:relative; margin-bottom:34px;}
+  .t-step::before{
+    content:""; position:absolute; left:-32px; top:2px; width:20px; height:20px; border-radius:50%;
+    background:var(--bg); border:3px solid var(--cyan);
+  }
+  .t-step h4{color:var(--cyan); font-size:1.05rem;}
+
+  /* ===== CHEAT SHEET ===== */
+  .cheat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-top:20px;}
+  .cheat-card{background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px 18px;}
+  .cheat-card h4{color:var(--purple); font-size:.95rem; margin-bottom:8px; font-family:'JetBrains Mono',monospace;}
+  .cheat-card code{display:block; background:#0d131b; border:1px solid #223047; padding:8px 10px; border-radius:7px; margin-bottom:6px; font-size:.8rem; white-space:pre-wrap;}
+
+  /* ===== EXAM STRATEGY LIST ===== */
+  .strategy{counter-reset:strat; margin-top:24px;}
+  .strat-item{
+    position:relative; background:var(--panel); border:1px solid var(--border);
+    border-radius:12px; padding:18px 20px 18px 62px; margin-bottom:14px;
+  }
+  .strat-item::before{
+    counter-increment:strat; content:counter(strat);
+    position:absolute; left:16px; top:16px; width:30px; height:30px; border-radius:9px;
+    background:var(--cyan-dim); border:1px solid #4fd8c455; color:var(--cyan);
+    display:flex; align-items:center; justify-content:center; font-family:'Chakra Petch',sans-serif; font-weight:700;
+  }
+  .strat-item b{color:#fff;}
+
+  footer{text-align:center; padding:40px 0 10px; color:var(--muted); font-size:.85rem;}
+  .back-top{
+    position:fixed; bottom:24px; right:24px; z-index:30;
+    width:46px; height:46px; border-radius:50%; background:var(--cyan); color:#04211d;
+    display:flex; align-items:center; justify-content:center; font-size:1.2rem; text-decoration:none;
+    box-shadow:0 4px 20px #4fd8c455; border:none;
+  }
+  @media (max-width:640px){
+    .hero{padding:44px 0 30px;}
+    section{padding:40px 0;}
+  }
+</style>
+</head>
+<body>
+<div class="grid-overlay"></div>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#glossary">01 คำศัพท์</a>
+    <a href="#lifecycle">02 การเชื่อมต่อ</a>
+    <a href="#interfaces">03 Interface 4 แบบ</a>
+    <a href="#sensors">04 Sensor API</a>
+    <a href="#lab">05 ทำแล็บ</a>
+    <a href="#cheatsheet">06 Cheat Sheet</a>
+    <a href="#examtips">07 เดาข้อสอบ</a>
+    <a href="#missing">08 หมายเหตุ</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="kicker">Midterm Exam Guide · Closed-book</span>
+    <h1>RoboMaster SDK<br>สรุปสอบฉบับขยายละเอียด</h1>
+    <p class="sub">Interface · SDK · API · Lab 01–03 — รวมคำศัพท์ โค้ดตัวอย่างที่ใช้ได้จริง เทคนิคจำ และแนวข้อสอบ อ่านรอบเดียวแล้วนึกออกในห้องสอบ</p>
+    <div class="status-banner">
+      <b>📌 สถานะข้อมูล:</b> ผมลองเปิด GitHub repo (<span class="inline-code">robomaster-lab03-Morlong</span>) อีกครั้งทั้งแบบ fetch ตรงและค้นหา แต่ไม่พบเนื้อหาไฟล์จริง (repo private หรือไม่ถูก index) เนื้อหาในไฟล์นี้จึงอ้างอิงจากของจริง 2 ชิ้นที่มี คือ (1) PDF การติดตั้ง SDK และ (2) ipynb การเก็บ+plot ข้อมูลเซนเซอร์ ผมขยายศัพท์เทคนิคทุกตัวตามเอกสาร DJI RoboMaster SDK อย่างเป็นทางการ ส่วนโค้ดเสริม (gimbal / blaster / vision) ที่เพิ่มให้ในฉบับนี้ เป็น <b>ตัวอย่างมาตรฐานของ SDK ทั่วไป</b> เพื่อให้เห็นภาพการใช้งานครบทุกโมดูล — <b>ถ้าสไลด์อาจารย์หรือ Lab02 ต่างจากนี้ ให้ยึดของอาจารย์เป็นหลัก</b>
+    </div>
+  </div>
+
+  <!-- 01 GLOSSARY -->
+  <section id="glossary">
+    <div class="sec-eyebrow">Foundations</div>
+    <h2><span class="num">01</span> คำศัพท์พื้นฐานที่ต้องรู้ก่อน</h2>
+    <p class="lead">ก่อนอ่านโค้ดทุกบรรทัด ต้องเข้าใจศัพท์ชุดนี้ก่อน เพราะข้อสอบมักถามศัพท์ปนอยู่ในโจทย์เขียนโค้ด</p>
+
+    <div class="term-grid">
+      <div class="term-card">
+        <b class="term">SDK (Software Development Kit)</b>
+        <p>ชุดเครื่องมือซอฟต์แวร์ที่ DJI แจกให้นักพัฒนา เพื่อเขียนโปรแกรมควบคุมหุ่นยนต์โดยไม่ต้องรู้วงจรอิเล็กทรอนิกส์ภายใน สำหรับ RoboMaster คือแพ็กเกจ Python ชื่อ <code>robomaster</code> ที่ห่อหุ้ม (wrap) การสื่อสารระดับต่ำให้กลายเป็นฟังก์ชันเรียกง่าย เช่น <code>move()</code>, <code>fire()</code></p>
+      </div>
+      <div class="term-card">
+        <b class="term">API (Application Programming Interface)</b>
+        <p>"จุดเชื่อมต่อ" ที่ SDK เปิดให้เรียกใช้ พูดง่ายๆ คือรายชื่อฟังก์ชัน/เมธอดทั้งหมดที่สั่งงานได้ — <b>SDK = กล่องเครื่องมือทั้งกล่อง, API = ปุ่มแต่ละปุ่มในกล่องนั้น</b></p>
+      </div>
+      <div class="term-card">
+        <b class="term">Interface</b>
+        <p>"รูปแบบการเรียกใช้งาน" ของ API แต่ละกลุ่ม แบ่งเป็น 4 ประเภทหลัก: Query / Setup / Action / Multimedia (ดูเต็มๆ ในส่วนที่ 03)</p>
+      </div>
+      <div class="term-card">
+        <b class="term">Protocol</b>
+        <p>รูปแบบ/กติกาการส่งข้อมูลระหว่างคอมกับหุ่นยนต์ ในที่นี้คือ TCP หรือ UDP ที่วิ่งอยู่บน Wi-Fi/USB</p>
+      </div>
+      <div class="term-card">
+        <b class="term">Module / Sub-module</b>
+        <p>ชิ้นส่วนย่อยของหุ่นยนต์ที่ถูกทำเป็นอ็อบเจกต์แยกใน SDK เช่น <code>chassis</code> (ฐานล้อ), <code>gimbal</code> (แกนหมุนยึดปืน/กล้อง), <code>blaster</code> (ปืนยิงน้ำ/IR), <code>led</code>, <code>camera</code>, <code>sensor</code> (เซนเซอร์วัดระยะภายนอก), <code>vision</code> (ระบบจดจำภาพ)</p>
+      </div>
+      <div class="term-card">
+        <b class="term">Callback function</b>
+        <p>ฟังก์ชันที่เขียนไว้ล่วงหน้า แล้ว "ฝาก" ให้ SDK เรียกกลับมาเองทุกครั้งที่มีข้อมูลใหม่เข้ามา โดยไม่ต้องคอย <code>while True</code> เช็คเอง</p>
+      </div>
+      <div class="term-card">
+        <b class="term">Subscription (Push) model</b>
+        <p>รูปแบบการรับข้อมูลแบบ "สมัครสมาชิก" บอก SDK ครั้งเดียวว่าต้องการข้อมูลอะไร ความถี่เท่าไหร่ จากนั้นข้อมูลจะถูกส่งมาเอง (push) ผ่าน callback ตรงข้ามกับการ "query" ที่ต้องขอทีละครั้ง</p>
+      </div>
+      <div class="term-card">
+        <b class="term">Thread-blocking</b>
+        <p>การที่โปรแกรมต้อง "หยุดรอ" คำสั่งหนึ่งทำงานจนเสร็จก่อนไปบรรทัดถัดไปได้ — เกี่ยวข้องกับ <code>wait_for_completed()</code> ที่บล็อกโปรแกรมจนกว่าหุ่นยนต์จะเคลื่อนที่เสร็จ</p>
+      </div>
+      <div class="term-card">
+        <b class="term">Instance / Object</b>
+        <p>ในเชิง OOP คือ "ตัวแปรที่ถูกสร้างขึ้นจากคลาส" เช่น <code>ep_robot = robot.Robot()</code> คือการสร้าง object ชื่อ <code>ep_robot</code> จากคลาส <code>Robot</code></p>
+      </div>
+    </div>
+
+    <div class="mnemonic">
+      <span class="tag">🧠 เทคนิคจำ: SDK vs API vs Interface</span>
+      คิดเป็นร้าน "อาหารตามสั่ง" — <b>SDK</b> คือร้านทั้งร้าน (มีครัว มีเมนู มีทุกอย่าง) · <b>API</b> คือเมนูแต่ละจาน ที่สั่งได้ (ชื่อฟังก์ชัน) · <b>Interface</b> คือ "ประเภทของเมนู" ว่าเป็นของทานเล่น (Query) กับข้าว (Setup) จานหลักที่ต้องรอทำ (Action) หรือของหวาน/มีเดีย (Multimedia)
+    </div>
+  </section>
+
+  <!-- 02 LIFECYCLE -->
+  <section id="lifecycle">
+    <div class="sec-eyebrow">Connection</div>
+    <h2><span class="num">02</span> วงจรชีวิตของการเชื่อมต่อ</h2>
+    <p class="lead">ทุกโปรแกรม RoboMaster มีโครงเดียวกันเสมอ: ติดตั้ง → สร้าง object → เชื่อมต่อ → สั่งงาน → ปิดการเชื่อมต่อ</p>
+
+    <div class="timeline">
+      <div class="t-step">
+        <h4>Step 1 · ติดตั้ง SDK</h4>
+        <div class="code-block">
+          <div class="cb-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> terminal</div>
+          <pre><code class="language-bash">pip install robomaster</code></pre>
+        </div>
+        <p style="color:#cfd8e2; font-size:.92rem;">Dependency สำคัญที่ถูกติดตั้งมาด้วยอัตโนมัติ:</p>
+        <table>
+          <tr><th>Dependency</th><th>หน้าที่</th></tr>
+          <tr><td><code>numpy</code></td><td>คำนวณ array/เมทริกซ์ตัวเลข ใช้ประมวลผลข้อมูลเซนเซอร์/ภาพ</td></tr>
+          <tr><td><code>opencv-python</code></td><td>ประมวลผลภาพ (Computer Vision) จากกล้องหุ่นยนต์</td></tr>
+          <tr><td><code>Pillow (PIL)</code></td><td>จัดการรูปภาพ (เปิด/บันทึก/แปลงฟอร์แมต)</td></tr>
+          <tr><td><code>netifaces</code></td><td>ดึงข้อมูล network interface ของเครื่อง ใช้หา IP ตอนเชื่อมต่อ</td></tr>
+          <tr><td><code>libmedia</code></td><td>decode สื่อวิดีโอ/เสียงจากกล้องหุ่นยนต์</td></tr>
+        </table>
+        <div class="code-block">
+          <div class="cb-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> ตรวจสอบเวอร์ชัน SDK</div>
+          <pre><code class="language-python">import robomaster
+print(robomaster.__version__)</code></pre>
+        </div>
+      </div>
+
+      <div class="t-step">
+        <h4>Step 2 · สร้าง Robot Object และเชื่อมต่อ</h4>
+        <div class="code-block">
+          <div class="cb-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> connect.py</div>
+          <pre><code class="language-python">from robomaster import robot
+
+ep_robot = robot.Robot()
+ep_robot.initialize(conn_type="sta")</code></pre>
+        </div>
+
+        <h4 style="font-size:.98rem; margin-top:22px; color:#fff;"><code style="background:none;border:none;color:var(--yellow);">conn_type</code> — เลือกได้ 3 แบบ</h4>
+        <div class="mode-grid">
+          <div class="mode-card">
+            <h4><span class="icon">📡</span> "ap" — Access Point</h4>
+            <span class="pill" style="background:var(--cyan-dim); color:var(--cyan);">หุ่นเป็นเราเตอร์เอง</span>
+            <ul>
+              <li>หุ่นยนต์ปล่อย Wi-Fi ชื่อ RMxxxxxxxx เอง ต่อโดยตรงเหมือน Wi-Fi บ้าน</li>
+              <li>✅ ไม่ต้องมีเราเตอร์ภายนอก เซ็ตอัปเร็ว</li>
+              <li>⚠️ ต่อได้ทีละอุปกรณ์ ไม่เหมาะกับแล็บหลายหุ่นพร้อมกัน</li>
+            </ul>
+          </div>
+          <div class="mode-card">
+            <h4><span class="icon">🌐</span> "sta" — Station</h4>
+            <span class="pill" style="background:var(--purple-dim); color:var(--purple);">หุ่นเป็นลูกข่าย</span>
+            <ul>
+              <li>หุ่นยนต์เข้าร่วม Wi-Fi ที่มีอยู่แล้ว (เราเตอร์แล็บ) เหมือนโน้ตบุ๊กเครื่องหนึ่ง</li>
+              <li>✅ รองรับหลายหุ่นยนต์พร้อมกันในเครือข่ายเดียว</li>
+              <li>⚠️ ต้องตั้งค่า SSID/password ให้หุ่นยนต์รู้จักก่อน</li>
+            </ul>
+          </div>
+          <div class="mode-card">
+            <h4><span class="icon">🔌</span> "rndis" — USB</h4>
+            <span class="pill" style="background:var(--orange-dim); color:var(--orange);">ต่อสายเสถียรสุด</span>
+            <ul>
+              <li>จำลอง USB ให้เป็นการ์ดเครือข่าย เสมือนต่อ LAN ผ่านสาย</li>
+              <li>✅ ดีเลย์ต่ำสุด ไม่มีปัญหาสัญญาณรบกวน</li>
+              <li>⚠️ ต้องมีสาย ขยับได้จำกัดตามความยาวสาย</li>
+            </ul>
+          </div>
+        </div>
+
+        <table style="margin-top:24px;">
+          <tr><th>พารามิเตอร์</th><th>ค่า / ความหมาย</th></tr>
+          <tr><td><code>proto_type</code></td><td><code>"tcp"</code> = รับประกันข้อมูลครบ (ใช้กับคำสั่งควบคุมที่พลาดไม่ได้) · <code>"udp"</code> (default) = เร็วกว่าแต่ไม่รับประกัน เหมาะกับ stream ต่อเนื่อง เช่น วิดีโอ/เซนเซอร์</td></tr>
+          <tr><td><code>sn</code></td><td>Serial Number — ใช้ระบุว่าจะต่อกับหุ่นยนต์ตัวไหน เมื่อมีหลายตัวในเครือข่ายเดียวกัน (โหมด sta)</td></tr>
+        </table>
+      </div>
+
+      <div class="t-step">
+        <h4>Step 3 · ปิดการเชื่อมต่อเสมอ</h4>
+        <div class="code-block">
+          <div class="cb-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> disconnect.py</div>
+          <pre><code class="language-python">ep_robot.close()</code></pre>
+        </div>
+        <div class="examflag">
+          <span class="tag">📌 ข้อสอบชอบถามจุดนี้เป็น "หาจุดผิดในโค้ด"</span>
+          ถ้าไม่ปิด socket/thread ที่เปิดไว้ตอน <code>initialize()</code> จะยังค้างอยู่ในหน่วยความจำ ทำให้รันโปรแกรมครั้งถัดไป "ต่อไม่ติด" (port ถูกจองอยู่) ต้องรีสตาร์ท kernel/หุ่นยนต์ใหม่
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 INTERFACES -->
+  <section id="interfaces">
+    <div class="sec-eyebrow">Core Topic</div>
+    <h2><span class="num">03</span> Interface 4 ประเภท — หัวใจของวิชา</h2>
+    <p class="lead">จุดที่ออกข้อสอบเยอะที่สุด ต้องแยกให้ออกภายใน 1 วินาทีเมื่อเห็นโค้ด</p>
+
+    <h3 style="margin-top:8px;">🔍 3.1 Query Interface — ถาม-ตอบทันที</h3>
+    <p style="color:#cfd8e2;">อ่านค่าปัจจุบันของหุ่นยนต์ ณ ขณะนั้น ไม่มีการ "รอ" ได้คำตอบกลับมาทันที (synchronous)</p>
+    <div class="code-block">
+      <div class="cb-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> query_examples.py</div>
+      <pre><code class="language-python">version = ep_robot.get_version()    # string เวอร์ชัน firmware
+sn      = ep_robot.get_sn()          # หมายเลขเครื่อง
+battery = ep_battery.get_battery()   # % แบตเตอรี่ (0-100)</code></pre>
+    </div>
+    <div class="mnemonic"><span class="tag">🧠 เทคนิคจำ</span> ชื่อเมธอด Query มักขึ้นต้นด้วย <code>get_</code> เสมอ — เห็น <code>get_</code> ปุ๊บ นึกถึง Query ปั๊บ</div>
+
+    <h3 style="margin-top:34px;">⚙️ 3.2 Setup Interface — ตั้งค่าโหมด/พารามิเตอร์</h3>
+    <p style="color:#cfd8e2;">เปลี่ยน "สถานะการทำงาน" ของโมดูล ไม่ใช่สั่งเคลื่อนที่ แต่เป็นการปรับ "กติกา" ว่าโมดูลจะทำงานแบบไหนต่อไป</p>
+    <div class="code-block">
+      <div class="cb-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> setup_examples.py</div>
+      <pre><code class="language-python">ep_robot.set_robot_mode(mode=robot.GIMBAL_LEAD)
+ep_led.set_led(comp=led.COMP_ALL, r=255, g=0, b=0, effect=led.EFFECT_ON)</code></pre>
+    </div>
+
+    <p style="color:#fff; font-weight:600; margin-top:20px;">set_robot_mode — 3 โหมดการเคลื่อนที่ (คำถามฮิตมาก)</p>
+    <div class="rmode-grid">
+      <div class="rmode-card">
+        <svg viewBox="0 0 220 60"><rect x="20" y="24" width="60" height="24" rx="6" fill="#4fd8c433" stroke="#4fd8c4"/><circle cx="150" cy="36" r="16" fill="#9d8cff33" stroke="#9d8cff"/><text x="30" y="41" fill="#4fd8c4" font-size="11" font-family="JetBrains Mono">CHASSIS</text><text x="138" y="40" fill="#9d8cff" font-size="10" font-family="JetBrains Mono">GIMBAL</text></svg>
+        <h4>FREE</h4>
+        <p>แชสซีกับกิมบอลเคลื่อนที่ <b>อิสระจากกันโดยสิ้นเชิง</b> สั่งแชสซีเดินหน้า กิมบอลไม่หมุนตาม และในทางกลับกัน เหมาะกับตอนต้องเล็งเป้าคงที่ขณะขับไปทางอื่น</p>
+      </div>
+      <div class="rmode-card">
+        <svg viewBox="0 0 220 60"><rect x="20" y="24" width="60" height="24" rx="6" fill="#4fd8c433" stroke="#4fd8c4"/><path d="M85 36 H140" stroke="#ffd166" stroke-width="2" marker-end="url(#arrow)"/><circle cx="160" cy="36" r="16" fill="#4fd8c433" stroke="#4fd8c4"/><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ffd166"/></marker></defs></svg>
+        <h4>CHASSIS_LEAD (แชสซีนำ)</h4>
+        <p>กิมบอลจะ <b>หมุนตามทิศทางของแชสซีเสมอ</b> เหมือนหัวหันตามลำตัว ใช้เมื่อต้องการให้กล้อง/ปืนชี้ทางเดียวกับที่รถวิ่ง</p>
+      </div>
+      <div class="rmode-card">
+        <svg viewBox="0 0 220 60"><circle cx="60" cy="36" r="16" fill="#9d8cff33" stroke="#9d8cff"/><path d="M140 36 H85" stroke="#ffd166" stroke-width="2" marker-end="url(#arrow2)"/><rect x="140" y="24" width="60" height="24" rx="6" fill="#9d8cff33" stroke="#9d8cff"/><defs><marker id="arrow2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ffd166"/></marker></defs></svg>
+        <h4>GIMBAL_LEAD (กิมบอลนำ)</h4>
+        <p>กลับกัน <b>แชสซีจะหมุนตามทิศที่กิมบอลชี้</b> เมื่อกิมบอลหันซ้าย รถทั้งคันหมุนตาม ใช้เมื่อควบคุมด้วยการเล็งเป็นหลัก</p>
+      </div>
+    </div>
+    <div class="mnemonic"><span class="tag">🧠 เทคนิคจำ</span> ตัวไหน "นำ" (lead) ตัวนั้นเป็น <b>ตัวตั้งต้น</b> อีกตัว "ตาม" เสมอ — ชื่อโหมดบอกตรงตัวอยู่แล้วว่าใครนำ</div>
+
+    <p style="color:#fff; font-weight:600; margin-top:20px;">LED Module — พารามิเตอร์ที่ต้องรู้</p>
+    <table>
+      <tr><th>พารามิเตอร์</th><th>ความหมาย</th></tr>
+      <tr><td><code>comp</code></td><td>Component — ไฟดวงไหน เช่น <code>COMP_ALL</code> (ทั้งหมด), <code>COMP_TOP_ALL</code>, <code>COMP_BOTTOM_ALL</code></td></tr>
+      <tr><td><code>effect</code></td><td>ลักษณะการติด — <code>EFFECT_ON</code>, <code>EFFECT_OFF</code>, <code>EFFECT_BLINK</code> (กระพริบ), <code>EFFECT_BREATH</code> (ไฟหายใจ)</td></tr>
+      <tr><td><code>r, g, b</code></td><td>ค่าสี RGB (0-255 แต่ละช่อง)</td></tr>
+    </table>
+
+    <h3 style="margin-top:34px;">🎯 3.3 Action Interface — จุดออกข้อสอบเยอะสุด</h3>
+    <p style="color:#cfd8e2;">แบ่งเป็น 2 ชนิดย่อย ต้องแยกให้ออกใน 1 วินาทีเมื่อเห็นโค้ด</p>
+
+    <p style="color:#fff; font-weight:600;">(A) Instant Action — "คำสั่งทันที"</p>
+    <p style="color:#cfd8e2; font-size:.93rem;">เมื่อเรียกแล้ว หุ่นยนต์เริ่มทำทันที และ<b>ฟังก์ชันคืนค่ากลับมาทันที</b>โดยไม่รอให้เสร็จสมบูรณ์ — เหมาะกับคำสั่งที่เป็น "อัตราต่อเนื่อง" ไม่ใช่ "เป้าหมายที่ต้องถึง"</p>
+    <div class="code-block">
+      <div class="cb-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> instant_action.py</div>
+      <pre><code class="language-python">ep_chassis.drive_speed(x=0.5, y=0, z=0, timeout=5)
+# x = ความเร็วแกนหน้า-หลัง (m/s)
+# y = ความเร็วแกนซ้าย-ขวา (m/s, สไลด์ข้างได้เพราะเป็นล้อ mecanum)
+# z = ความเร็วเชิงมุมการหมุน (deg/s)
+# timeout = เวลาสูงสุดที่คำสั่งยังมีผล ถ้าไม่มีคำสั่งใหม่มาแทนภายในนี้ หุ่นยนต์จะหยุดเอง (safety)
+
+ep_blaster.fire(fire_type=blaster.WATER_FIRE, times=1)   # ยิงน้ำ 1 นัด</code></pre>
+    </div>
+    <div class="warn"><span class="tag">⚠️ จุดสังเกต</span> Instant Action <b>ไม่มี</b> <code>.wait_for_completed()</code> ต่อท้าย เพราะไม่มีจุด "เสร็จ" ให้รอ (ความเร็วเป็นค่าต่อเนื่อง ไม่ใช่ระยะทางเป้าหมาย)</div>
+
+    <p style="color:#fff; font-weight:600; margin-top:26px;">(B) Task Action — "คำสั่งที่มีเป้าหมาย"</p>
+    <p style="color:#cfd8e2; font-size:.93rem;">หุ่นยนต์ต้องทำจนถึง "เป้าหมาย" ที่กำหนด (ระยะทาง/มุม) ฟังก์ชันคืนค่าเป็น <b>action object</b> ทันที แต่ตัว object มีเมธอด <code>.wait_for_completed(timeout=None)</code> ให้เลือกเรียกเพื่อ "รอจนเสร็จ"</p>
+    <div class="code-block">
+      <div class="cb-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> task_action.py</div>
+      <pre><code class="language-python">action = ep_chassis.move(x=0.5, y=0, z=0, xy_speed=0.7)
+# x, y = ระยะทางเป้าหมาย (เมตร) ไม่ใช่ความเร็ว!
+# z = มุมเป้าหมายที่ต้องการหมุนไป (องศา)
+# xy_speed = ความเร็วที่ใช้เดินทางไปให้ถึงเป้าหมาย (m/s)
+action.wait_for_completed(timeout=10)   # บล็อกโปรแกรม รอจนถึงเป้าหมาย หรือครบ 10 วิ</code></pre>
+    </div>
+
+    <div class="examflag">
+      <span class="tag">📌 กฎสำคัญ 3 ข้อ (ข้อสอบชอบถามเป็นเงื่อนไข)</span>
+      <b>1)</b> หนึ่งโมดูลทำได้ทีละ 1 task action เท่านั้น — สั่ง <code>move()</code> สองครั้งติดกันโดยไม่รอครั้งแรกเสร็จ คำสั่งที่สองจะชนกับคำสั่งแรก<br>
+      <b>2)</b> คนละโมดูลทำพร้อมกันได้ — เช่น <code>ep_chassis.move()</code> วิ่งไปพร้อมกับ <code>ep_gimbal.moveto()</code> หมุนกล้อง เพราะคนละ object คนละ thread<br>
+      <b>3)</b> มี 3 วิธีจัดการ task action เรียงจากปลอดภัย → เสี่ยง (ดูโค้ดด้านล่าง)
+    </div>
+
+    <div class="code-block">
+      <div class="cb-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> วิธีที่ 1 (แนะนำที่สุด) — wait ต่อท้ายทันที</div>
+      <pre><code class="language-python">ep_chassis.move(x=1, y=0, z=0).wait_for_completed()
+ep_gimbal.moveto(pitch=0, yaw=90).wait_for_completed()</code></pre>
+    </div>
+    <div class="code-block">
+      <div class="cb-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> วิธีที่ 2 (แนะนำ) — เก็บ action object แล้วรอทีหลัง (เริ่มพร้อมกัน)</div>
+      <pre><code class="language-python">act1 = ep_chassis.move(x=1, y=0, z=0)
+act2 = ep_gimbal.moveto(pitch=0, yaw=90)
+act1.wait_for_completed()
+act2.wait_for_completed()</code></pre>
+    </div>
+    <div class="code-block">
+      <div class="cb-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> วิธีที่ 3 (เสี่ยง ไม่แนะนำ) — เดาเวลาด้วย sleep</div>
+      <pre><code class="language-python">ep_chassis.move(x=1, y=0, z=0)
+time.sleep(2)   # เดาว่าน่าจะเสร็จแล้ว — ถ้าเดาน้อยไป คำสั่งถัดไปจะชนกับคำสั่งเดิม (ผิดกฎข้อ 1)</code></pre>
+    </div>
+
+    <h3 style="margin-top:34px;">🎥 3.4 Multimedia Interface — วิดีโอ/เสียง</h3>
+    <div class="code-block">
+      <div class="cb-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> multimedia.py</div>
+      <pre><code class="language-python">ep_camera.start_video_stream(display=True, resolution=camera.STREAM_360P)
+img = ep_camera.read_cv2_image()   # ดึงเฟรมภาพปัจจุบัน เป็น numpy array (ใช้กับ opencv ได้เลย)
+ep_camera.stop_video_stream()
+
+ep_camera.record_audio(save_file="output.wav", seconds=5, sample_rate=16000)</code></pre>
+    </div>
+    <p style="color:#cfd8e2; font-size:.9rem;"><code>resolution</code> มีตัวเลือกเช่น <code>STREAM_360P</code>, <code>STREAM_540P</code>, <code>STREAM_720P</code> — ยิ่งความละเอียดสูง data ยิ่งเยอะ ดีเลย์อาจมากขึ้น · <code>display=True</code> เปิดหน้าต่างแสดงผลอัตโนมัติผ่าน OpenCV</p>
+
+    <div class="warn">
+      <span class="tag">🧩 โค้ดเสริม (มาตรฐาน SDK ทั่วไป — ไม่ยืนยันว่ามีในสไลด์ Lab02)</span>
+      ตัวอย่างการใช้ <code>gimbal</code> และ <code>blaster</code> เพิ่มเติม เพื่อให้เห็นภาพครบทุกโมดูลของ Action Interface:
+      <div class="code-block" style="margin-top:12px;">
+        <div class="cb-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> gimbal_blaster_extra.py</div>
+        <pre><code class="language-python">ep_gimbal.moveto(pitch=0, yaw=45, pitch_speed=100, yaw_speed=100).wait_for_completed()
+ep_gimbal.recenter().wait_for_completed()   # หมุนกิมบอลกลับตำแหน่งกึ่งกลาง (0,0)
+
+ep_blaster.fire(fire_type=blaster.INFRARED_FIRE, times=3)  # ยิง IR 3 นัด (นับแต้มในเกม)
+ep_blaster.set_led(brightness=255, effect=blaster.LED_ON)</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 SENSORS -->
+  <section id="sensors">
+    <div class="sec-eyebrow">Lab Core</div>
+    <h2><span class="num">04</span> Sensor Subscription API</h2>
+    <p class="lead">แกนของ Lab ที่ส่งมา — แทนที่จะ "ถาม" ค่าทีละครั้ง (query) เราสมัคร (subscribe) ให้เซนเซอร์ส่งค่ามาเองเรื่อยๆ ที่ความถี่ที่กำหนด</p>
+
+    <div class="code-block">
+      <div class="cb-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> subscribe_pattern.py</div>
+      <pre><code class="language-python">def sub_data_handler(data):
+    # data คือ tuple ของค่าต่างๆ ตามชนิดเซนเซอร์
+    print(data)
+
+ep_chassis.sub_attitude(freq=10, callback=sub_data_handler)
+# ... ให้หุ่นยนต์เคลื่อนที่ / รอเก็บข้อมูล ...
+ep_chassis.unsub_attitude()   # ยกเลิกการสมัคร (สำคัญมาก ไม่งั้น callback จะยังทำงานค้างอยู่เบื้องหลัง)</code></pre>
+    </div>
+
+    <div class="examflag">
+      <span class="tag">📌 พารามิเตอร์ freq (จุดออกข้อสอบเติมคำตอบบ่อย)</span>
+      หน่วยเป็น Hz (ครั้ง/วินาที) — <b>ค่าที่ตั้งได้มีแค่ 1, 5, 10, 20, 50 Hz เท่านั้น</b> ตั้งค่าอื่นจะ error หรือถูกปัดเข้าใกล้ค่าที่รองรับ ยิ่ง freq สูง ยิ่งได้ข้อมูลละเอียด แต่ใช้ bandwidth/CPU มากขึ้น
+    </div>
+
+    <div class="sensor-grid">
+      <div class="sensor-card">
+        <div class="s-head"><div class="s-icon">🧭</div><h4>Attitude Sensor</h4></div>
+        <div class="s-api">ep_chassis.sub_attitude(freq, callback)</div>
+        <p><b>วัด:</b> มุมการวางตัว (orientation) ใน 3 มิติ</p>
+        <p><b>ค่าที่ได้:</b> <code>(pitch, roll, yaw)</code></p>
+        <p>pitch = ก้ม-เงย · roll = เอียงซ้าย-ขวา · yaw = หันซ้าย-ขวา (สำคัญสุด บอกทิศที่หุ่นหันหน้าไป)</p>
+        <p><b>ใช้ทำ:</b> ดูว่าหุ่นเอียง/หมุนทางไหนขณะเคลื่อนที่ เช่นวิ่งผ่านพื้นไม่เรียบ</p>
+      </div>
+      <div class="sensor-card">
+        <div class="s-head"><div class="s-icon">⚙️</div><h4>ESC Sensor</h4></div>
+        <div class="s-api">ep_chassis.sub_esc(freq, callback)</div>
+        <p><b>วัด:</b> สถานะมอเตอร์แต่ละล้อ (4 ล้อ)</p>
+        <p><b>ค่าที่ได้:</b> <code>(speed[4], angle[4], timestamp, state)</code></p>
+        <p>speed = รอบมอเตอร์แต่ละล้อ · angle = มุมหมุนสะสม · state = ปกติ/ผิดพลาด</p>
+        <p><b>ใช้ทำ:</b> วิเคราะห์ว่าล้อไหนหมุนเร็ว/ช้ากว่ากัน ตรวจล้อลื่นไถล</p>
+      </div>
+      <div class="sensor-card">
+        <div class="s-head"><div class="s-icon">📈</div><h4>IMU Sensor</h4></div>
+        <div class="s-api">ep_chassis.sub_imu(freq, callback)</div>
+        <p><b>วัด:</b> การเคลื่อนไหวเชิงกลแบบ "ดิบ" (raw) ก่อนประมวลผลเป็น attitude</p>
+        <p><b>ค่าที่ได้:</b> <code>(acc_x/y/z, gyro_x/y/z)</code></p>
+        <p>acc = ความเร่งเชิงเส้น (m/s²) · gyro = ความเร็วเชิงมุม (deg/s)</p>
+        <p><b>ใช้ทำ:</b> เป็นข้อมูลต้นน้ำคำนวณ attitude/position ต่อ ตรวจจับการกระแทกเร็วกว่าเซนเซอร์อื่น</p>
+      </div>
+      <div class="sensor-card">
+        <div class="s-head"><div class="s-icon">📍</div><h4>Position Sensor</h4></div>
+        <div class="s-api">ep_chassis.sub_position(freq, callback, cs=0)</div>
+        <p><b>วัด:</b> ตำแหน่งเทียบจุดเริ่มต้น (odometry — คำนวณจากการหมุนล้อสะสม ไม่ใช่ GPS)</p>
+        <p><b>ค่าที่ได้:</b> <code>(x, y, z)</code> หน่วยเมตร</p>
+        <p><b>ใช้ทำ:</b> วาดเส้นทาง (trajectory)</p>
+        <p>⚠️ เป็นตำแหน่งสัมพัทธ์ สะสมความคลาดเคลื่อนได้ (drift) ยิ่งวิ่งไกล/นาน ยิ่งเพี้ยน — <b>มักออกข้อสอบ</b></p>
+      </div>
+      <div class="sensor-card">
+        <div class="s-head"><div class="s-icon">🚨</div><h4>Chassis Status</h4></div>
+        <div class="s-api">ep_chassis.sub_status(freq, callback)</div>
+        <p><b>วัด:</b> สถานะเชิง "เหตุการณ์" เป็น boolean/flag ไม่ใช่ค่าต่อเนื่อง</p>
+        <p><b>ค่าที่ได้:</b> <code>(static, uphill, downhill, on_slope, pick_up, slip, impact_x/y/z, roll_over, hill_static)</code></p>
+        <p><b>ใช้ทำ:</b> ระบบความปลอดภัย เช่น หยุดมอเตอร์อัตโนมัติถ้า <code>pick_up=True</code></p>
+      </div>
+      <div class="sensor-card">
+        <div class="s-head"><div class="s-icon">🌀</div><h4>Gyroscope</h4></div>
+        <div class="s-api">ส่วน gyro_x/y/z จาก sub_imu (แยกพล็อตต่างหาก)</div>
+        <p><b>วัด:</b> ความเร็วเชิงมุม (angular velocity) — "หมุนเร็วแค่ไหน" ไม่ใช่ "หมุนไปกี่องศาแล้ว" (นั่นคือหน้าที่ attitude)</p>
+        <p><b>ใช้ทำ:</b> วิเคราะห์การเลี้ยว/หมุนตัวแบบละเอียด ค่าพุ่งสูงตอนเลี้ยวกะทันหัน กลับสู่ 0 ตอนวิ่งตรง</p>
+      </div>
+    </div>
+
+    <div class="warn" style="margin-top:22px;">
+      <span class="tag">➕ เสริม — Distance Sensor ภายนอก</span>
+      <code>ep_sensor.sub_distance(freq, callback)</code> ใช้เมื่อติดตั้งเซนเซอร์วัดระยะ (Time-of-Flight) เพิ่ม ได้ค่าระยะทาง 4 ทิศ (array 4 ค่า หน่วย mm) — ไม่ปรากฏในแล็บที่ส่งมา แต่มักออกคู่กับ sensor อื่น
+    </div>
+
+    <div class="mnemonic">
+      <span class="tag">🧠 เทคนิคจำ 6 เซนเซอร์</span>
+      ท่องเป็นกลุ่ม "ตัว ท่า ล้อ" → <b>Attitude</b> (ท่าทาง) + <b>Position</b> (ตัวอยู่ไหน) = ร่างกายหุ่น · <b>ESC</b> + <b>Gyro</b> = การเคลื่อนที่ของล้อ/การหมุน · <b>IMU</b> = ข้อมูลดิบต้นทาง · <b>Status</b> = เซ็นเซอร์เตือนภัย (safety flag ล้วน)
+    </div>
+  </section>
+
+  <!-- 05 LAB WORKFLOW -->
+  <section id="lab">
+    <div class="sec-eyebrow">Workflow</div>
+    <h2><span class="num">05</span> Record → Save → Analyze</h2>
+    <p class="lead">ขั้นตอนทำแล็บจริง ตรงกับทุก cell ในโน้ตบุ๊กที่ส่งมา</p>
+
+    <p style="color:#fff; font-weight:600;">Step 1 — Record (ต่อกับหุ่นยนต์จริง)</p>
+    <div class="code-block">
+      <div class="cb-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> record.py</div>
+      <pre><code class="language-python">import csv, time
+from robomaster import robot
+
+ep_robot = robot.Robot()
+ep_robot.initialize(conn_type="sta")
+ep_chassis = ep_robot.chassis
+
+f = open("attitude_log.csv", "w", newline="")
+writer = csv.writer(f)
+writer.writerow(["time", "pitch", "roll", "yaw"])
+
+def attitude_handler(data):
+    pitch, roll, yaw = data
+    writer.writerow([time.time(), pitch, roll, yaw])
+
+ep_chassis.sub_attitude(freq=10, callback=attitude_handler)
+ep_chassis.move(x=1, y=0, z=0, xy_speed=0.5).wait_for_completed()   # ให้หุ่นเคลื่อนที่จริงระหว่างเก็บ log
+ep_chassis.unsub_attitude()
+f.close()
+ep_robot.close()</code></pre>
+    </div>
+    <p style="color:#8296ab; font-size:.9rem;">ทำซ้ำ (หรือ subscribe พร้อมกันหลายตัว) สำหรับเซนเซอร์ทั้ง 6 ชนิด → ได้ไฟล์ CSV 6 ไฟล์: <code>attitude_log.csv</code>, <code>esc_log.csv</code>, <code>imu_log.csv</code>, <code>position_log.csv</code>, <code>chassis_status_log.csv</code>, <code>gyro_log.csv</code></p>
+
+    <p style="color:#fff; font-weight:600; margin-top:26px;">Step 2 — Load (ฝั่งคอม ไม่ต้องต่อหุ่นยนต์แล้ว)</p>
+    <div class="code-block">
+      <div class="cb-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> load.py</div>
+      <pre><code class="language-python">import pandas as pd
+
+data = {}
+for name in ["attitude_log", "esc_log", "imu_log", "position_log", "chassis_status_log", "gyro_log"]:
+    data[name] = pd.read_csv(f"{name}.csv")
+    print(f"{name} โหลดสำเร็จ")</code></pre>
+    </div>
+    <p style="color:#8296ab; font-size:.9rem;"><code>pandas.read_csv()</code> อ่านไฟล์ CSV แล้วแปลงเป็น <b>DataFrame</b> (ตารางข้อมูลมีชื่อคอลัมน์ คล้าย Excel ในโค้ด)</p>
+
+    <p style="color:#fff; font-weight:600; margin-top:26px;">Step 3 — Plot</p>
+    <div class="code-block">
+      <div class="cb-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> plot.py</div>
+      <pre><code class="language-python">import matplotlib.pyplot as plt
+
+df = data["gyro_log"]
+plt.figure(figsize=(12, 5))          # กำหนดขนาดภาพ (กว้าง 12 นิ้ว สูง 5 นิ้ว)
+
+for col in df.columns:
+    if col.lower() != "time":         # ข้ามคอลัมน์เวลา ไม่พล็อตเป็นเส้นข้อมูล
+        plt.plot(df[col], label=col)  # พล็อตแต่ละคอลัมน์เป็นเส้นกราฟ label = ชื่อคอลัมน์
+
+plt.title("gyro_log Sensor")
+plt.xlabel("Sample")                  # แกน X = ลำดับจุดข้อมูล ไม่ใช่เวลาจริง
+plt.ylabel("Angular Velocity")
+plt.legend()                          # แสดงกล่องคำอธิบายเส้นแต่ละสี
+plt.grid()                            # เส้นตารางพื้นหลังให้อ่านค่าง่ายขึ้น
+plt.show()</code></pre>
+    </div>
+
+    <table>
+      <tr><th>คำสั่ง</th><th>ทำอะไร</th></tr>
+      <tr><td><code>plt.figure(figsize=(w,h))</code></td><td>สร้างพื้นที่วาดกราฟใหม่ ขนาด w×h นิ้ว</td></tr>
+      <tr><td><code>plt.plot(y, label=...)</code></td><td>วาดเส้นกราฟ (แกน x เป็น index 0,1,2,... อัตโนมัติถ้าไม่ระบุ)</td></tr>
+      <tr><td><code>plt.title()</code></td><td>ตั้งชื่อกราฟ</td></tr>
+      <tr><td><code>plt.xlabel()/ylabel()</code></td><td>ตั้งชื่อแกน X/Y</td></tr>
+      <tr><td><code>plt.legend()</code></td><td>แสดงว่าแต่ละสีเส้นคือคอลัมน์ไหน (จาก <code>label=</code>)</td></tr>
+      <tr><td><code>plt.grid()</code></td><td>เพิ่มเส้นตารางพื้นหลัง</td></tr>
+      <tr><td><code>plt.show()</code></td><td>แสดงผลกราฟบนหน้าจอ</td></tr>
+    </table>
+
+    <div class="mnemonic">
+      <span class="tag">🧠 สรุปเร็ว ใช้ตอบข้อสอบบรรยาย</span>
+      Attitude → มุมของตัวหุ่น · ESC → มอเตอร์แต่ละล้อ · IMU → การเคลื่อนที่/แรงเร่ง (raw) · Position → ตำแหน่ง/เส้นทาง · Chassis Status → เหตุการณ์ของฐานล้อ · Gyro → พฤติกรรมการหมุน — ทั้งหมดใช้วิเคราะห์การเคลื่อนที่และพัฒนาการควบคุมหุ่นยนต์ต่อไป
+    </div>
+  </section>
+
+  <!-- 06 CHEAT SHEET -->
+  <section id="cheatsheet">
+    <div class="sec-eyebrow">Quick Reference</div>
+    <h2><span class="num">06</span> Cheat Sheet — คำสั่งที่ต้องจำขึ้นใจ</h2>
+    <p class="lead">เปิดหน้านี้ก่อนเข้าห้องสอบ 5 นาทีสุดท้าย</p>
+    <div class="cheat-grid">
+      <div class="cheat-card">
+        <h4>เชื่อมต่อ / ปิด</h4>
+        <code>ep_robot = robot.Robot()
+ep_robot.initialize(conn_type="sta")
+ep_robot.close()</code>
+      </div>
+      <div class="cheat-card">
+        <h4>Query — get_</h4>
+        <code>ep_robot.get_version()
+ep_robot.get_sn()
+ep_battery.get_battery()</code>
+      </div>
+      <div class="cheat-card">
+        <h4>Setup — set_</h4>
+        <code>ep_robot.set_robot_mode(mode=...)
+ep_led.set_led(comp=, r=, g=, b=, effect=)</code>
+      </div>
+      <div class="cheat-card">
+        <h4>Instant Action (ไม่มี wait)</h4>
+        <code>ep_chassis.drive_speed(x=,y=,z=,timeout=)
+ep_blaster.fire(fire_type=, times=)</code>
+      </div>
+      <div class="cheat-card">
+        <h4>Task Action (มี wait)</h4>
+        <code>ep_chassis.move(x=,y=,z=,xy_speed=).wait_for_completed()
+ep_gimbal.moveto(pitch=,yaw=).wait_for_completed()</code>
+      </div>
+      <div class="cheat-card">
+        <h4>Sensor Subscribe</h4>
+        <code>ep_chassis.sub_attitude(freq=10, callback=fn)
+ep_chassis.unsub_attitude()</code>
+      </div>
+      <div class="cheat-card">
+        <h4>freq ที่ตั้งได้เท่านั้น</h4>
+        <code>1, 5, 10, 20, 50   (หน่วย Hz)</code>
+      </div>
+      <div class="cheat-card">
+        <h4>conn_type</h4>
+        <code>"ap"    → หุ่นเป็นเราเตอร์
+"sta"   → หุ่นเข้าร่วม Wi-Fi เดิม
+"rndis" → ต่อผ่าน USB</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 EXAM TIPS -->
+  <section id="examtips">
+    <div class="sec-eyebrow">Strategy</div>
+    <h2><span class="num">07</span> เดาแนวข้อสอบ + เทคนิคทำข้อสอบ</h2>
+    <div class="strategy">
+      <div class="strat-item"><b>โจทย์ให้เขียนโค้ดจากคำบรรยาย</b> เช่น "เชื่อมต่อผ่าน USB สั่งเดินหน้า 1 เมตรแล้วรอจนเสร็จ จากนั้นเปิดไฟ LED สีเขียวกระพริบ" → ต้องเขียนได้ครบตามลำดับ:
+        <div class="code-block" style="margin-top:12px;">
+          <div class="cb-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> ตัวอย่างคำตอบเต็ม</div>
+          <pre><code class="language-python">from robomaster import robot, led
+
+ep_robot = robot.Robot()
+ep_robot.initialize(conn_type="rndis")
+ep_chassis = ep_robot.chassis
+ep_led = ep_robot.led
+
+ep_chassis.move(x=1, y=0, z=0, xy_speed=0.5).wait_for_completed()
+ep_led.set_led(comp=led.COMP_ALL, r=0, g=255, b=0, effect=led.EFFECT_BLINK)
+
+ep_robot.close()</code></pre>
+        </div>
+      </div>
+      <div class="strat-item"><b>โจทย์ให้ดูโค้ดแล้วบอกว่า "ผิดตรงไหน / จะเกิดอะไรขึ้น"</b> — เช็คทุกครั้ง: ลืม <code>close()</code> ไหม? เรียก task action สองอันติดกันในโมดูลเดียวโดยไม่รอไหม? ใช้ <code>freq</code> ที่ไม่ใช่ 1/5/10/20/50 ไหม?</div>
+      <div class="strat-item"><b>โจทย์เติมคำ/จับคู่</b> — ชื่อ sensor ↔ ค่าที่ return, connection mode ↔ คำอธิบาย, robot mode ↔ พฤติกรรม</div>
+      <div class="strat-item"><b>โจทย์วาดกราฟ/อ่านกราฟ</b> — ให้ sketch แกน Sample vs ค่าฟิสิกส์ พร้อมอธิบายว่า spike หมายถึงอะไร เช่น impact spike = การชน, position คงที่ = หยุดนิ่ง, gyro พุ่ง = กำลังเลี้ยว</div>
+      <div class="strat-item"><b>โจทย์อธิบายความแตกต่าง instant vs task action</b> — มักให้โค้ด 2 ท่อนแล้วถามว่าอันไหนเป็นแบบไหนและทำไม — เช็คว่ามี <code>.wait_for_completed()</code> ไหม และพารามิเตอร์เป็น "อัตรา" หรือ "เป้าหมาย"</div>
+    </div>
+  </section>
+
+  <!-- 08 MISSING -->
+  <section id="missing" style="border-bottom:none;">
+    <div class="sec-eyebrow">Honesty Note</div>
+    <h2><span class="num">08</span> สิ่งที่ยังขาด (บอกตามตรง)</h2>
+    <div class="status-banner">
+      มีเนื้อหาจริงจากไฟล์ที่ส่งมาเพียง 2 เรื่อง คือ <b>การติดตั้ง SDK</b> (จาก PDF) และ <b>การเก็บ+plot ข้อมูลเซนเซอร์ 6 ชนิด</b> (จาก ipynb) ส่วนเนื้อหา Lab02 ที่แท้จริง (อาจเป็นเรื่อง gimbal/vision/blaster ตามลำดับวิชาทั่วไป) ไม่มีไฟล์อ้างอิงจริง จึงไม่ได้ใส่เป็นเนื้อหายืนยันในคู่มือนี้ — โค้ดเสริมเรื่อง gimbal/blaster ที่แทรกไว้ในส่วนที่ 03 เป็นเพียงตัวอย่างมาตรฐานของ SDK เพื่อความเข้าใจภาพรวมเท่านั้น <b>ถ้ามีสไลด์หรือไฟล์ Lab02 ส่งมาเพิ่มได้ จะเติมให้ครบตามของจริงทันที</b>
+    </div>
+  </section>
+
+</div>
+
+<a href="#" class="back-top" title="กลับขึ้นบนสุด">↑</a>
+
+<footer>สรุปโดยขยายจากไฟล์ RoboMaster ที่อัปโหลด · สำหรับทบทวนก่อนสอบเท่านั้น</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>
